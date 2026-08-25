@@ -42,7 +42,8 @@ class module_favicon(GDO_Module):
         Application.EVENTS.subscribe("module_favicon_theme_color_changed", self.manifest_changed)
 
     async def on_cc(self):
-        await self.favicon_changed(self, None)
+        # await self.favicon_changed(self, None)
+        pass
 
     async def favicon_changed(self, module: Self, gdt: GDT_Image | None) -> None:
         if image := module.cfg_favicon_original():
