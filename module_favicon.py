@@ -53,17 +53,17 @@ class module_favicon(GDO_Module):
     async def manifest_changed(self, module: Self, gdt: GDT_Image):
         IcoGenerator.generate_manifest()
 
-    async def gdo_install(self):
-        if not self.cfg_favicon_original():
-            path = Random.list_item(['img/chappy.png', 'img/pygdo8.png'])
-            favicon = GDO_File.from_path(self.file_path(path)).insert()
-            self.save_config_val('favicon', favicon.get_id())
+    # async def gdo_install(self):
+    #     if not self.cfg_favicon_original():
+    #         path = Random.list_item(['img/chappy.png', 'img/pygdo8.png'])
+    #         favicon = GDO_File.from_path(self.file_path(path)).insert()
+    #         await self.save_config_val('favicon', favicon.get_id())
 
     def gdo_load_scripts(self, page: 'GDT_Page'):
         rev = self.av_cache_key()
         page.__class__._meta += f'<meta name="theme-color" content="#{self.cfg_theme_color()[2:]}">'
         if self.cfg_favicon_original():
-           page.__class__._link += f"""
+            page.__class__._link += f"""
             <link rel="icon" href="/assets/favicon.ico?{rev}" sizes="any">
             <link rel="icon" type="image/png" href="/assets/favicon32.png?{rev}" sizes="32x32">
             <link rel="icon" type="image/png" href="/assets/favicon180.png?{rev}" sizes="180x180">
