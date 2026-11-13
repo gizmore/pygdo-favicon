@@ -1,3 +1,4 @@
 module_favicon = "Favicon"
 
 theme_color = "Theme Color"
+offer_pwa = "Offer installation as a web app"
