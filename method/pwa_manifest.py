@@ -6,6 +6,9 @@ from gdo.favicon.module_favicon import module_favicon
 
 
 class pwa_manifest(Method):
+
+    def gdo_method_hidden(self) -> bool:
+        return True
     def gdo_execute(self):
         module = module_favicon.instance()
         if not module.cfg_offer_pwa() or not module.cfg_favicon_original():
